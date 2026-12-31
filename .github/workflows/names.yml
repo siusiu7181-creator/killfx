@@ -1,0 +1,72 @@
+name: names
+on: [push, workflow_dispatch]
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - run: |
+          cat > dump.py <<'END'
+          import json,re,zipfile,subprocess,urllib.request as U
+          IDS=set("class_1011 class_1041 class_1043 class_1044 class_1068 class_1109 class_1113 class_1144 class_1269 class_1294 class_1297 class_1299 class_1309 class_1321 class_1429 class_1538 class_156 class_1569 class_1657 class_1921 class_1937 class_19372 class_2338 class_2390 class_2394 class_2396 class_2398 class_243 class_2561 class_2588 class_2960 class_304 class_307 class_310 class_327 class_332 class_339 class_3414 class_3417 class_3419 class_342 class_357 class_364 class_3675 class_4184 class_4185 class_4228 class_437 class_4587 class_4588 class_4597 class_4598 class_4608 class_5602 class_630 class_638 class_6382 class_642 class_6880 class_702 class_703 class_7417 class_742 class_746 class_765 class_7833 class_7919 class_8685 comp_1626 comp_349 field_11201 field_11204 field_11205 field_11207 field_11208 field_11209 field_11214 field_11220 field_11221 field_11227 field_11236 field_11237 field_11239 field_11240 field_11248 field_11251 field_1350 field_1351 field_1352 field_14622 field_14627 field_14671 field_14702 field_14703 field_14706 field_14709 field_14773 field_14792 field_14793 field_14833 field_14840 field_14865 field_14896 field_14917 field_14931 field_14956 field_14999 field_15015 field_15016 field_15136 field_15152 field_15188 field_15195 field_15224 field_15248 field_1668 field_1687 field_1724 field_17265 field_17266 field_1755 field_1772 field_1773 field_1774 field_21444 field_22246 field_22753 field_22758 field_22759 field_22763 field_22764 field_22785 field_22787 field_22789 field_22790 field_22793 field_26980 field_27577 field_28479 field_29644 field_3761 field_38908 field_40716 field_40718 field_5811 field_5919 field_6017 field_6112 method_1025 method_10295 method_10851 method_11022 method_11023 method_12832 method_1436 method_1455 method_1460 method_1483 method_1507 method_1531 method_1551 method_1558 method_1560 method_1727 method_18112 method_18456 method_1852 method_1863 method_19326 method_19418 method_19538 method_19719 method_22339 method_22683 method_22699 method_22903 method_22904 method_22905 method_22907 method_22909 method_22913 method_22914 method_22918 method_22922 method_22940 method_22993 method_23000 method_23317 method_23318 method_23321 method_23578 method_23580 method_23687 method_23760 method_23761 method_23767 method_24828 method_25294 method_25303 method_25344 method_25346 method_25355 method_25394 method_25401 method_25402 method_25405 method_25419 method_25420 method_25426 method_27534 method_29498 method_29504 method_3056 method_31974 method_32072 method_33571 method_34425 method_36454 method_37021 method_37063 method_37908 method_39415 method_41843 method_43078 method_4309 method_43470 method_4616 method_46416 method_46426 method_46427 method_46430 method_46431 method_46434 method_4649 method_47399 method_47400 method_47404 method_47407 method_4757 method_4775 method_47978 method_48265 method_48579 method_4873 method_49606 method_49637 method_51433 method_51439 method_51448 method_52814 method_53875 method_5477 method_5624 method_5628 method_5649 method_5711 method_5765 method_5773 method_5799 method_5808 method_5820 method_5838 method_5864 method_5883 method_5890 method_59757 method_6032 method_6059 method_60637 method_60646 method_60655 method_60803 method_6101 method_6181 method_668 method_673 method_7261 method_7353 method_8406 method_8486 method_8509 method_8608".split())
+          get=lambda u:U.urlopen(u).read()
+          man=json.loads(get("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"))
+          ver=lambda v:json.loads(get(next(x["url"] for x in man["versions"] if x["id"]==v)))
+          moj=get(ver("1.21")["downloads"]["client_mappings"]["url"]).decode()
+          inter=get("https://raw.githubusercontent.com/FabricMC/intermediary/master/mappings/1.21.tiny").decode()
+          cls,mem,cur={},{},None
+          for l in moj.splitlines():
+              if l.startswith("#"): continue
+              if not l.startswith(" "):
+                  n,o=l[:-1].split(" -> "); cur=o.replace(".","/"); cls[cur]=n.replace(".","/"); mem[cur]=[]
+              else:
+                  left,o=l.strip().split(" -> ")
+                  left=re.sub(r"^\d+:\d+:","",left)
+                  typ,sig=left.split(" ",1)
+                  mem[cur].append((o,typ,sig))
+          back={v:k for k,v in cls.items()}
+          P=dict(void="V",boolean="Z",byte="B",char="C",short="S",int="I",long="J",float="F",double="D")
+          def desc(t):
+              n=t.count("[]"); t=t.replace("[]","")
+              return "["*n+(P[t] if t in P else "L"+back.get(t.replace(".","/"),t.replace(".","/"))+";")
+          out,used=[],set()
+          for l in inter.splitlines():
+              p=l.split("\t")
+              if p[0]=="CLASS":
+                  i=p[2].split("/")[-1].split("$")[-1]
+                  if i in IDS and p[1] in cls: out.append(i+" = "+cls[p[1]]); used.add(cls[p[1]])
+              elif p[0] in ("FIELD","METHOD") and p[4] in IDS:
+                  owner,d,name=p[1],p[2],p[3]
+                  for o,typ,sig in mem.get(owner,[]):
+                      if o!=name: continue
+                      if p[0]=="FIELD":
+                          if "(" in sig or desc(typ)!=d: continue
+                      else:
+                          if "(" not in sig: continue
+                          a=sig[sig.index("(")+1:-1]
+                          if "("+"".join(desc(x) for x in a.split(",") if x)+")"+desc(typ)!=d: continue
+                      out.append(p[4]+" = "+cls[owner]+" . "+sig+" : "+typ); used.add(cls[owner])
+          open("names.txt","w").write("\n".join(out))
+          urllib_jar=ver("26.4.1")["downloads"]["client"]["url"]
+          open("mc.jar","wb").write(get(urllib_jar))
+          have={n[:-6] for n in zipfile.ZipFile("mc.jar").namelist() if n.endswith(".class")}
+          simple=lambda c:c.split("/")[-1]
+          want={c for c in used if c.startswith("net/minecraft") or c.startswith("com/mojang")}
+          extra=r"(Avatar\w*Renderer|AvatarRenderState|LivingEntityRenderState|EntityRenderState|SubmitNodeCollector|PlayerSkin|RemotePlayer|DeltaTracker|CameraRenderState|GuiGraphicsExtractor|Screen|Button|EditBox|AbstractSliderButton|AbstractWidget|ObjectSelectionList|AbstractSelectionList|RenderType|RenderTypes|RenderPipeline|RenderPipelines|ParticleEngine|SoundEngine|SoundManager|SoundBuffer|Channel|AbstractSoundInstance|DynamicTexture|TextureManager|MouseButtonEvent|KeyEvent|CharacterEvent|NativeImage|PoseStack|VertexConsumer|Font|Minecraft|Entity|LivingEntity|ClientLevel|EntityTypes)$"
+          pick=set()
+          for c in want:
+              pick|={c} if c in have else {h for h in have if simple(h)==simple(c)}
+          pick|={h for h in have if re.match(extra,simple(h))}
+          missing=sorted(c for c in want if c not in have)
+          with open("api-26.4.1.txt","w") as f:
+              f.write("MISSING "+" ".join(missing)+"\n")
+              names=sorted(pick)
+              for i in range(0,len(names),50):
+                  f.write(subprocess.check_output(["javap","-p","-cp","mc.jar"]+[n.replace("/",".") for n in names[i:i+50]]).decode())
+          print(len(out),"names",len(pick),"classes")
+
+          END
+          python3 dump.py
+      - uses: actions/upload-artifact@v4
+        with: { name: names, path: "*.txt" }
