@@ -176,44 +176,7 @@ public final class SpriteParticleRenderer {
     }
 
     private static int hsv(float hue) {
-        float g;
-        float r;
-        float h = hue % 360.0f / 60.0f;
-        int i = (int)Math.floor(h);
-        float f = h - (float)i;
-        float q = 1.0f - f;
-        return (int)(r * 255.0f) << 16 | (int)(g * 255.0f) << 8 | (int)((switch (i % 6) {
-            case 0 -> {
-                r = 1.0f;
-                g = f;
-                yield 0.0f;
-            }
-            case 1 -> {
-                r = q;
-                g = 1.0f;
-                yield 0.0f;
-            }
-            case 2 -> {
-                r = 0.0f;
-                g = 1.0f;
-                yield f;
-            }
-            case 3 -> {
-                r = 0.0f;
-                g = q;
-                yield 1.0f;
-            }
-            case 4 -> {
-                r = f;
-                g = 0.0f;
-                yield 1.0f;
-            }
-            default -> {
-                r = 1.0f;
-                g = 0.0f;
-                yield q;
-            }
-        }) * 255.0f);
+        return java.awt.Color.HSBtoRGB(hue / 360.0f, 1.0f, 1.0f) & 0xFFFFFF;
     }
 
     private static final class Sprite {

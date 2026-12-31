@@ -113,45 +113,7 @@ public final class ParticleManager {
     }
 
     private static int hsv(float h, float s, float v) {
-        float g;
-        float r;
-        int i = (int)(h * 6.0f) % 6;
-        float f = h * 6.0f - (float)Math.floor(h * 6.0f);
-        float p = v * (1.0f - s);
-        float q = v * (1.0f - f * s);
-        float t = v * (1.0f - (1.0f - f) * s);
-        return (int)(r * 255.0f) << 16 | (int)(g * 255.0f) << 8 | (int)((switch (i) {
-            case 0 -> {
-                r = v;
-                g = t;
-                yield p;
-            }
-            case 1 -> {
-                r = q;
-                g = v;
-                yield p;
-            }
-            case 2 -> {
-                r = p;
-                g = v;
-                yield t;
-            }
-            case 3 -> {
-                r = p;
-                g = q;
-                yield v;
-            }
-            case 4 -> {
-                r = t;
-                g = p;
-                yield v;
-            }
-            default -> {
-                r = v;
-                g = p;
-                yield q;
-            }
-        }) * 255.0f);
+        return java.awt.Color.HSBtoRGB(h, s, v) & 0xFFFFFF;
     }
 
     public void burst(Level level, double x, double y, double z, String particleId, int count, double spread, double speed) {
