@@ -6,9 +6,9 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.client.renderer.texture.TextureProvider;
 import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.client.renderer.texture.TextureResources;
-import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.AddressMode;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.AddressMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import com.mojang.blaze3d.platform.NativeImage;

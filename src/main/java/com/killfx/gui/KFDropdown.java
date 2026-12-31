@@ -39,7 +39,10 @@ extends WidgetClickAdapter {
         return Minecraft.getInstance().font;
     }
 
-    protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
+        Minecraft client = Minecraft.getInstance();
+        int mx = (int)client.mouseHandler.getScaledXPos(client.getWindow());
+        int my = (int)client.mouseHandler.getScaledYPos(client.getWindow());
         boolean hov = this.isHovered();
         g.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, -16777216);
         g.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height - 1, this.active ? (hov || this.open ? -11119004 : -12434868) : -13882317);
