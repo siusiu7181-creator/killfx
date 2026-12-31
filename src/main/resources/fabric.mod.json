@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "killfx",
+  "version": "1.15.0+26.4.1",
+  "name": "KillFX",
+  "description": "Fully client-side, highly customizable kill visual effects. Trigger particle bursts, fireworks, visual lightning, shockwaves, ghosts, floating text and more on entity deaths - with stackable presets, entity/kill filters, and custom PNG particles. No server install, no packets.",
+  "authors": [
+    "KillFX"
+  ],
+  "contact": {
+    "homepage": "https://github.com/svaka2000/KillFX",
+    "sources": "https://github.com/svaka2000/KillFX",
+    "issues": "https://github.com/svaka2000/KillFX/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/killfx/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.killfx.client.KillFXClient"
+    ]
+  },
+  "mixins": [
+    "killfx.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "cloth-config": "*",
+    "sodium": "*",
+    "iris": "*"
+  }
+}

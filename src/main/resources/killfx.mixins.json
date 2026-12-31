@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "package": "com.killfx.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AttackSoundMixin",
+    "LightningBoltMixin",
+    "LivingEntityDeathMixin",
+    "ParticleEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
