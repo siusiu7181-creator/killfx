@@ -13,7 +13,7 @@ public class LivingEntityDeathMixin {
     @Inject(method={"handleEntityEvent"}, at={@At(value="HEAD")})
     private void killfx$onDeathEvent(byte id, CallbackInfo ci) {
         LivingEntity self;
-        if (id == 3 && (self = (LivingEntity)this).level().isClientSide()) {
+        if (id == 3 && (self = (LivingEntity)(Object)this).level().isClientSide()) {
             DeathTracker.onDeathEvent(self);
         }
     }

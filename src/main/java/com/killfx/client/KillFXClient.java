@@ -178,7 +178,7 @@ implements ClientModInitializer {
                 int beforeGhosts = KillFXStatus.ghostsSpawned;
                 effectManager.preview(gx, p.getY(), gz);
                 int spawnedGhosts = KillFXStatus.ghostsSpawned - beforeGhosts;
-                p.displayClientMessage((Component)Component.literal((String)("\u00a7b[KillFX] \u00a77Preview of '" + presetName + "' in front of you.")), false);
+                p.sendSystemMessage((Component)Component.literal((String)("\u00a7b[KillFX] \u00a77Preview of '" + presetName + "' in front of you.")));
                 KillFX.LOGGER.debug("[KillFX] preview '{}': ghostEffectInPreset={} ghostsSpawnedNow={} defaultSkin={} lastGhostDraw='{}'", new Object[]{presetName, hasGhost, spawnedGhosts, GhostGraphics.defaultSkinId(), KillFXStatus.ghostDraw});
             }
             if (this.pendingGhostTest && client.player != null && client.level != null) {
@@ -197,7 +197,7 @@ implements ClientModInitializer {
                 ghostRenderer.spawn(cx - rx * 0.8, p.getY(), cz - rz * 0.8, defaultSkin, 0xFFFFFF, false, 0.0f, 160, 1.2f, 0.0f, 0.9f, 0.0f, p.getYRot(), 0.0f, 0.0f, true);
                 ghostRenderer.spawn(cx + rx * 0.8, p.getY(), cz + rz * 0.8, playerSkin, 0xFFFFFF, false, 0.0f, 160, 1.2f, 0.0f, 0.9f, 0.0f, p.getYRot(), 0.0f, 0.0f, true);
                 boolean same = defaultSkin == null ? playerSkin == null : defaultSkin.equals(playerSkin);
-                p.displayClientMessage((Component)Component.literal((String)("\u00a7b[KillFX] \u00a77Two ghosts in front of you: \u00a7fleft = default Steve\u00a77, \u00a7fright = YOUR skin\u00a77. " + (same ? "\u00a7e(They're the SAME skin id \u2014 your real skin didn't resolve; send the log.)" : "\u00a7a(Different skins \u2014 your skin resolved fine. Kill/preview will use it.)"))), false);
+                p.sendSystemMessage((Component)Component.literal((String)("\u00a7b[KillFX] \u00a77Two ghosts in front of you: \u00a7fleft = default Steve\u00a77, \u00a7fright = YOUR skin\u00a77. " + (same ? "\u00a7e(They're the SAME skin id \u2014 your real skin didn't resolve; send the log.)" : "\u00a7a(Different skins \u2014 your skin resolved fine. Kill/preview will use it.)"))));
                 KillFX.LOGGER.debug("[KillFX] ghosttest: defaultSkin={} playerSkin={} same={} spawned={} draw='{}'", new Object[]{defaultSkin, playerSkin, same, KillFXStatus.ghostsSpawned, KillFXStatus.ghostDraw});
             }
         });

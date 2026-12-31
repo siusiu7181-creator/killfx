@@ -276,7 +276,7 @@ public final class ParticleManager {
         if (se == null) {
             return;
         }
-        Minecraft.getInstance().getSoundManager().play((SoundInstance)SimpleSoundInstance.forUI((SoundEvent)se, (float)((float)pitch), (float)((float)Math.max(0.05, volume))));
+        Minecraft.getInstance().getSoundManager().play((SoundInstance)SimpleSoundInstance.forUI(Holder.direct(se), (float)((float)pitch), (float)((float)Math.max(0.05, volume))));
     }
 
     public static String[] soundIds() {

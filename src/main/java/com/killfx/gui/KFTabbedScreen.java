@@ -48,7 +48,7 @@ implements KFDropdown.Host {
                 this.activeTab = fi;
                 this.rebuildWidgets();
             }).bounds(startX + i * tw, this.tabBarY(), tw - 3, 20).build();
-            this.addRenderableWidget((GuiEventListener)b);
+            this.addRenderableWidget(b);
         }
         int cx = this.width / 2;
         int colW = 168;
@@ -95,8 +95,11 @@ implements KFDropdown.Host {
         return super.mouseScrolled(mx, my, sx, sy);
     }
 
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        super.extractRenderState(g, mx, my, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = (int)this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+        int my = (int)this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
+        float delta = 0.0f;
+        super.extractRenderState(g);
         g.centeredText(this.font, this.title, this.width / 2, this.tabBarY() - 14, 0xFFFFFF);
         String ver = "v" + VERSION;
         g.text(this.font, ver, this.width - this.font.width(ver) - 4, 4, -9449617);

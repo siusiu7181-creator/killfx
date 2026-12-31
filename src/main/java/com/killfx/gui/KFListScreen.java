@@ -86,7 +86,7 @@ implements KFDropdown.Host {
             int y = this.listTop() + (i - this.scroll) * this.rowH();
             for (AbstractWidget w : this.rows.get(i).create(this.rowX, y, this.rowW)) {
                 if (w == null) continue;
-                this.addRenderableWidget((GuiEventListener)w);
+                this.addRenderableWidget(w);
             }
         }
         this.buildFooter();
@@ -146,8 +146,11 @@ implements KFDropdown.Host {
         return v < lo ? lo : (v > hi ? hi : v);
     }
 
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        super.extractRenderState(g, mx, my, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = (int)this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+        int my = (int)this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
+        float delta = 0.0f;
+        super.extractRenderState(g);
         g.centeredText(this.font, this.title, this.width / 2, 18, 0xFFFFFF);
         int vis = this.visibleRows();
         if (this.rows.size() > vis) {

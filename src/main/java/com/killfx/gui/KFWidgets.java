@@ -26,7 +26,7 @@ final class KFWidgets {
         int[] idx = new int[]{start};
         Button b = Button.builder((Component)Component.literal((String)(label + ": " + name.apply(options.get(idx[0])))), btn -> {
             idx[0] = (idx[0] + 1) % options.size();
-            Object v = options.get(idx[0]);
+            T v = options.get(idx[0]);
             setter.accept(v);
             btn.setMessage((Component)Component.literal((String)(label + ": " + (String)name.apply(v))));
         }).bounds(x, y, w, 20).build();

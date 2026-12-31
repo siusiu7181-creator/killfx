@@ -1,4 +1,6 @@
 package com.killfx.render;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -6,8 +8,6 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -74,7 +74,7 @@ public final class GhostRenderer {
         }
     }
 
-    public void render(PoseStack ps, Vec3 cam, MultiBufferSource buffers) {
+    public void render(PoseStack ps, Vec3 cam, SubmitNodeCollector buffers) {
         if (this.ghosts.isEmpty()) {
             return;
         }
@@ -90,7 +90,7 @@ public final class GhostRenderer {
             float fade = t < 0.15f ? t / 0.15f : 1.0f - (t - 0.15f) / 0.85f;
             int a = g.opaque ? 255 : (int)(GhostRenderer.clamp01(g.baseAlpha * fade) * 255.0f);
             if (a < 4) continue;
-            VertexConsumer vc = GhostGraphics.entityBuffer(buffers, g.skin, g.opaque);
+            RenderType vc = GhostGraphics.renderType(g.skin, g.opaque);
             if (vc == null) {
                 KillFXStatus.ghostDraw = "FAILED: render type / buffer null";
                 if (this.loggedBufferNull) continue;
@@ -113,20 +113,15 @@ public final class GhostRenderer {
             int argb = a << 24 | rgb & 0xFFFFFF;
             ps.pushPose();
             ps.translate(sx - cam.x, yNow - cam.y, sz - cam.z);
-            ps.mulPose(Axis.YP.rotationDegrees(spin));
+            ps.rotate(Axis.YP.rotationDegrees(spin));
             ps.scale(-g.scale, -g.scale, g.scale);
             ps.translate(0.0, -1.501, 0.0);
-            model.render(ps, vc, 0xF000F0, OverlayTexture.NO_OVERLAY, argb);
+            buffers.submitCustomGeometry(ps, vc, (pose, consumer) -> {
+                PoseStack local = new PoseStack();
+                local.last().set(pose);
+                model.render(local, consumer, 0xF000F0, OverlayTexture.NO_OVERLAY, argb);
+            });
             ps.popPose();
-        }
-        if (buffers instanceof MultiBufferSource.MultiBufferSource.BufferSource) {
-            MultiBufferSource.MultiBufferSource.BufferSource bs = (MultiBufferSource.MultiBufferSource.BufferSource)buffers;
-            try {
-                bs.endBatch();
-            }
-            catch (Throwable throwable) {
-                // empty catch block
-            }
         }
     }
 

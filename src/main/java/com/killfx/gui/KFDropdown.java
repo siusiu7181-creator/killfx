@@ -98,7 +98,7 @@ extends WidgetClickAdapter {
     protected boolean onClick(double mx, double my, int button) {
         if (this.active && this.visible && this.isMouseOver(mx, my)) {
             this.host.onDropdownButton(this);
-            Minecraft.getInstance().getSoundManager().play((SoundInstance)SimpleSoundInstance.forUI((Holder)SoundEvents.UI_BUTTON_CLICK, (float)1.0f));
+            Minecraft.getInstance().getSoundManager().play((SoundInstance)SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
             return true;
         }
         return false;

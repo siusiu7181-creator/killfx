@@ -8,7 +8,7 @@ public final class SoundCompat {
     }
 
     public static String path(SoundInstance s) {
-        return s == null || s.getLocation() == null ? null : s.getLocation().getPath();
+        return s == null || s.getIdentifier() == null ? null : s.getIdentifier().getPath();
     }
 }
 

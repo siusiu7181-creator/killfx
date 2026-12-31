@@ -8,7 +8,7 @@ public final class EntityCompat {
     }
 
     public static void snapTo(Entity e, double x, double y, double z) {
-        e.moveTo(x, y, z, 0.0f, 0.0f);
+        e.snapTo(x, y, z, 0.0f, 0.0f);
     }
 }
 

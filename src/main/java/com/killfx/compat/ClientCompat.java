@@ -14,7 +14,7 @@ public final class ClientCompat {
 
     public static float partialTick() {
         try {
-            return Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+            return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         }
         catch (Throwable t) {
             return 0.0f;
@@ -22,7 +22,7 @@ public final class ClientCompat {
     }
 
     public static LightningBolt createLightningBolt(ClientLevel cl) {
-        return (LightningBolt)EntityTypes.LIGHTNING_BOLT.create((Level)cl);
+        return new LightningBolt(EntityTypes.LIGHTNING_BOLT, cl);
     }
 }
 

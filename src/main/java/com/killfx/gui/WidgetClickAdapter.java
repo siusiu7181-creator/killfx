@@ -1,4 +1,5 @@
 package com.killfx.gui;
+import net.minecraft.client.input.MouseButtonEvent;
 
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
@@ -10,8 +11,8 @@ extends AbstractWidget {
         super(x, y, w, h, msg);
     }
 
-    public boolean mouseClicked(double mx, double my, int button) {
-        return this.onClick(mx, my, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
+        return this.onClick(event.x(), event.y(), event.button());
     }
 
     protected abstract boolean onClick(double var1, double var3, int var5);

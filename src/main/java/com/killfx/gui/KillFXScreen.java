@@ -85,14 +85,14 @@ extends KFTabbedScreen {
         super.init();
         int cx = this.width / 2;
         if (this.activeTab == 3) {
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Done"), b -> this.onClose()).bounds(cx - 50, this.height - 28, 100, 20).build());
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Done"), b -> this.onClose()).bounds(cx - 50, this.height - 28, 100, 20).build());
         } else if (this.activeTab == 2) {
             int bw = 348;
             int x = cx - bw / 2;
             int third = (bw - 8) / 3;
             int y = this.height - 28;
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u2605 Match vanilla"), b -> this.matchVanilla()).bounds(x, y, third, 20).build());
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u25b6 Preview crit"), b -> {
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u2605 Match vanilla"), b -> this.matchVanilla()).bounds(x, y, third, 20).build());
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u25b6 Preview crit"), b -> {
                 this.onSave.run();
                 CritReplacer.invalidate();
                 CritReplacer.preview();
@@ -100,14 +100,14 @@ extends KFTabbedScreen {
                     this.minecraft.gui.setScreen(null);
                 }
             }).bounds(x + third + 4, y, third, 20).build());
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Done"), b -> this.onClose()).bounds(x + 2 * (third + 4), y, third, 20).build());
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Done"), b -> this.onClose()).bounds(x + 2 * (third + 4), y, third, 20).build());
         } else {
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
                 this.onSave.run();
                 KillFXClient.requestPreview();
                 this.onClose();
             }).bounds(cx - 104, this.height - 28, 100, 20).build());
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Done"), b -> this.onClose()).bounds(cx + 4, this.height - 28, 100, 20).build());
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Done"), b -> this.onClose()).bounds(cx + 4, this.height - 28, 100, 20).build());
         }
     }
 
@@ -132,7 +132,7 @@ extends KFTabbedScreen {
         HitSoundManager hs = this.hits();
         int ly = top;
         int ry = top;
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly, col, "Hit sounds enabled", this.config.hitSoundEnabled, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly, col, "Hit sounds enabled", this.config.hitSoundEnabled, v -> {
             this.config.hitSoundEnabled = v;
             this.save();
             this.rebuildWidgets();
@@ -155,7 +155,7 @@ extends KFTabbedScreen {
                 this.save();
             });
             dd.active = hsOn;
-            this.addRenderableWidget((GuiEventListener)dd);
+            this.addRenderableWidget(dd);
             ly += 22;
         }
         Button critOnly = KFWidgets.toggle(lx, ly, col, "Only on crits", this.config.hitSoundCritOnly, v -> {
@@ -163,46 +163,46 @@ extends KFTabbedScreen {
             this.save();
         });
         critOnly.active = hsOn;
-        this.addRenderableWidget((GuiEventListener)critOnly);
+        this.addRenderableWidget(critOnly);
         Button ovHit = KFWidgets.toggle(lx, ly += 22, col, "Override vanilla hit sound", this.config.hitSoundOverrideHit, v -> {
             this.config.hitSoundOverrideHit = v;
             this.save();
         });
         ovHit.active = hsOn;
-        this.addRenderableWidget((GuiEventListener)ovHit);
+        this.addRenderableWidget(ovHit);
         Button ovCrit = KFWidgets.toggle(lx, ly += 22, col, "Override vanilla crit sound", this.config.hitSoundOverrideCrit, v -> {
             this.config.hitSoundOverrideCrit = v;
             this.save();
         });
         ovCrit.active = hsOn;
-        this.addRenderableWidget((GuiEventListener)ovCrit);
+        this.addRenderableWidget(ovCrit);
         ly += 22;
         AbstractSliderButton vol = KFWidgets.slider(rx, ry, col, "Volume", 0.0, 1.0, this.config.hitSoundVolume, false, v -> {
             this.config.hitSoundVolume = v;
             this.save();
         });
         vol.active = hsOn;
-        this.addRenderableWidget((GuiEventListener)vol);
+        this.addRenderableWidget(vol);
         AbstractSliderButton pitch = KFWidgets.slider(rx, ry += 22, col, "Pitch", 0.5, 2.0, this.config.hitSoundPitch, false, v -> {
             this.config.hitSoundPitch = v;
             this.save();
         });
         pitch.active = hsOn;
-        this.addRenderableWidget((GuiEventListener)pitch);
+        this.addRenderableWidget(pitch);
         Button preview = Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
             if (this.hits() != null) {
                 this.hits().preview(this.config);
             }
         }).bounds(rx, ry += 22, col, 20).build();
         preview.active = hsOn;
-        this.addRenderableWidget((GuiEventListener)preview);
+        this.addRenderableWidget(preview);
         int half = (col - 4) / 2;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\ud83d\udcc2 Add your own"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\ud83d\udcc2 Add your own"), b -> {
             if (this.hits() != null) {
                 this.hits().openFolder();
             }
         }).bounds(rx, ry += 22, half, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u21bb Reload"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u21bb Reload"), b -> {
             if (this.hits() != null) {
                 this.hits().load();
             }
@@ -214,17 +214,17 @@ extends KFTabbedScreen {
     private void buildGeneral(int lx, int rx, int top, int col) {
         int ly = top;
         int ry = top;
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly, col, "Effects enabled", this.config.enabled, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly, col, "Effects enabled", this.config.enabled, v -> {
             this.config.enabled = v;
             this.onSave.run();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Sounds", this.config.playSounds, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Sounds", this.config.playSounds, v -> {
             this.config.playSounds = v;
             this.onSave.run();
         }));
         ly += 22;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Teleport-kill servers"), b -> this.openTpServers()).bounds(rx, ry, col, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)(this.confirmReset ? "\u00a7cConfirm restore?" : "Restore defaults")), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Teleport-kill servers"), b -> this.openTpServers()).bounds(rx, ry, col, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)(this.confirmReset ? "\u00a7cConfirm restore?" : "Restore defaults")), b -> {
             if (!this.confirmReset) {
                 this.confirmReset = true;
                 this.rebuildWidgets();
@@ -265,7 +265,7 @@ extends KFTabbedScreen {
 
     private void msg(String s) {
         if (this.minecraft != null && this.minecraft.player != null) {
-            this.minecraft.player.displayClientMessage((Component)Component.literal((String)s), false);
+            this.minecraft.player.sendSystemMessage((Component)Component.literal((String)s));
         }
     }
 
@@ -279,11 +279,11 @@ extends KFTabbedScreen {
             box.setResponder(s -> {
                 this.renameText = s;
             });
-            this.addRenderableWidget((GuiEventListener)box);
-            this.setInitialFocus((GuiEventListener)box);
+            this.addRenderableWidget(box);
+            this.setInitialFocus(box);
             int half = (full - 4) / 2;
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u00a7aRename"), b -> this.applyRename()).bounds(lx, ly += 26, half, 20).build());
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Cancel"), b -> {
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u00a7aRename"), b -> this.applyRename()).bounds(lx, ly += 26, half, 20).build());
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Cancel"), b -> {
                 this.renaming = false;
                 this.renameText = "";
                 this.rebuildWidgets();
@@ -292,12 +292,12 @@ extends KFTabbedScreen {
         }
         this.addPresetDropdown(lx, ly, col);
         boolean isActive = this.selected.equals(this.config.activePreset);
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)(isActive ? "\u00a77\u2713 Applied" : "\u00a7a\u2714 Apply preset")), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)(isActive ? "\u00a77\u2713 Applied" : "\u00a7a\u2714 Apply preset")), b -> {
             this.config.activePreset = this.selected;
             this.onSave.run();
             this.rebuildWidgets();
         }).bounds(lx, ly += 22, col, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u270e Customize preset"), b -> this.openCustomize()).bounds(lx, ly += 22, col, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u270e Customize preset"), b -> this.openCustomize()).bounds(lx, ly += 22, col, 20).build());
         ly += 22;
         Preset p = this.presets.get(this.selected);
         if (p != null) {
@@ -305,7 +305,7 @@ extends KFTabbedScreen {
             for (KillSource k : KillSource.values()) {
                 sources.add(KillFXScreen.pretty(k.name()));
             }
-            this.addRenderableWidget((GuiEventListener)new KFDropdown(lx, ly, col, "Fires on", sources, p.trigger.killSource.ordinal(), this, i -> {
+            this.addRenderableWidget(new KFDropdown(lx, ly, col, "Fires on", sources, p.trigger.killSource.ordinal(), this, i -> {
                 p.trigger.killSource = KillSource.values()[i];
                 this.savePreset(p);
             }));
@@ -314,15 +314,15 @@ extends KFTabbedScreen {
             for (EntityFilter f : EntityFilter.values()) {
                 filters.add(KillFXScreen.pretty(f.name()));
             }
-            this.addRenderableWidget((GuiEventListener)new KFDropdown(lx, ly, col, "Victim", filters, p.trigger.entityFilter.ordinal(), this, i -> {
+            this.addRenderableWidget(new KFDropdown(lx, ly, col, "Victim", filters, p.trigger.entityFilter.ordinal(), this, i -> {
                 p.trigger.entityFilter = EntityFilter.values()[i];
                 this.savePreset(p);
             }));
             ly += 22;
         }
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"New"), b -> this.newPreset()).bounds(rx, ry, col, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Duplicate"), b -> this.dupPreset()).bounds(rx, ry += 22, col, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Rename"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"New"), b -> this.newPreset()).bounds(rx, ry, col, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Duplicate"), b -> this.dupPreset()).bounds(rx, ry += 22, col, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Rename"), b -> {
             this.renaming = true;
             this.renameText = this.selected;
             this.rebuildWidgets();
@@ -330,11 +330,11 @@ extends KFTabbedScreen {
         boolean canDelete = this.presets.names().size() > 1;
         Button del = Button.builder((Component)Component.literal((String)"\u00a7cDelete"), b -> this.delPreset()).bounds(rx, ry += 22, col, 20).build();
         del.active = canDelete;
-        this.addRenderableWidget((GuiEventListener)del);
+        this.addRenderableWidget(del);
         int sy = Math.max(ly, ry += 22) + 6;
         int half = (full - 4) / 2;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u2b06 Export setup"), b -> this.exportSetup()).bounds(lx, sy, half, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u2b07 Import setup"), b -> this.importSetup()).bounds(lx + half + 4, sy, half, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u2b06 Export setup"), b -> this.exportSetup()).bounds(lx, sy, half, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u2b07 Import setup"), b -> this.importSetup()).bounds(lx + half + 4, sy, half, 20).build());
     }
 
     private void buildCrit(int lx, int rx, int top, int col) {
@@ -344,7 +344,7 @@ extends KFTabbedScreen {
         for (int i = 0; i < 4; ++i) {
             int fi = i;
             boolean act = this.critSub == i;
-            this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)((act ? "\u00a7f\u00a7l" : "\u00a77") + sub[i])), b -> {
+            this.addRenderableWidget(Button.builder((Component)Component.literal((String)((act ? "\u00a7f\u00a7l" : "\u00a77") + sub[i])), b -> {
                 this.critSub = fi;
                 this.rebuildWidgets();
             }).bounds(lx + i * (sw + 3), top, sw, 18).build());
@@ -372,23 +372,23 @@ extends KFTabbedScreen {
     private void critSetup(int lx, int rx, int top, int col) {
         int ly = top;
         int ry = top;
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly, col, "Custom crit", this.config.critEnabled, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly, col, "Custom crit", this.config.critEnabled, v -> {
             this.config.critEnabled = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Use vanilla (override)", this.config.critUseVanilla, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Use vanilla (override)", this.config.critUseVanilla, v -> {
             this.config.critUseVanilla = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Replace crit hits", this.config.critReplaceCrit, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Replace crit hits", this.config.critReplaceCrit, v -> {
             this.config.critReplaceCrit = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Replace sweep attacks", this.config.critReplaceSweep, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Replace sweep attacks", this.config.critReplaceSweep, v -> {
             this.config.critReplaceSweep = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Replace enchant hits", this.config.critReplaceEnchanted, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Replace enchant hits", this.config.critReplaceEnchanted, v -> {
             this.config.critReplaceEnchanted = v;
             this.save();
         }));
@@ -397,16 +397,16 @@ extends KFTabbedScreen {
         for (CritEvent e : CritEvent.values()) {
             events.add(KillFXScreen.prettyEvent(e));
         }
-        this.addRenderableWidget((GuiEventListener)new KFDropdown(rx, ry, col, "When", events, CritEvent.from(this.config.critEvent).ordinal(), this, i -> {
+        this.addRenderableWidget(new KFDropdown(rx, ry, col, "When", events, CritEvent.from(this.config.critEvent).ordinal(), this, i -> {
             this.config.critEvent = CritEvent.values()[i].name();
             this.save();
         }));
         this.addTexturePicker(rx, ry += 22, col);
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry += 22, col, "Size", 0.1, 10.0, this.config.critSize, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry += 22, col, "Size", 0.1, 10.0, this.config.critSize, false, v -> {
             this.config.critSize = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry += 22, col, "Opacity", 0.0, 1.0, this.config.critOpacity, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry += 22, col, "Opacity", 0.0, 1.0, this.config.critOpacity, false, v -> {
             this.config.critOpacity = v;
             this.save();
         }));
@@ -416,53 +416,53 @@ extends KFTabbedScreen {
     private void critAppearance(int lx, int rx, int top, int col) {
         int ly = top;
         int ry = top;
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(lx, ly, col, "Lifetime (s)", 0.1, 5.0, this.config.critLifetime, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(lx, ly, col, "Lifetime (s)", 0.1, 5.0, this.config.critLifetime, false, v -> {
             this.config.critLifetime = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(lx, ly += 22, col, "Count", 1.0, 10.0, this.config.critCount, true, v -> {
+        this.addRenderableWidget(KFWidgets.slider(lx, ly += 22, col, "Count", 1.0, 10.0, this.config.critCount, true, v -> {
             this.config.critCount = (int)v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(lx, ly += 22, col, "Rotation speed", 0.0, 720.0, this.config.critRotationSpeed, true, v -> {
+        this.addRenderableWidget(KFWidgets.slider(lx, ly += 22, col, "Rotation speed", 0.0, 720.0, this.config.critRotationSpeed, true, v -> {
             this.config.critRotationSpeed = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Random rotation", this.config.critRandomRotation, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Random rotation", this.config.critRandomRotation, v -> {
             this.config.critRandomRotation = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(lx, ly += 22, col, "Glow", this.config.critGlow, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(lx, ly += 22, col, "Glow", this.config.critGlow, v -> {
             this.config.critGlow = v;
             this.save();
         }));
         ly += 22;
-        this.addRenderableWidget((GuiEventListener)new KFDropdown(rx, ry, col, "Colour", COLOR_NAMES, KillFXScreen.colourIndex(this.config.critColor), this, i -> {
+        this.addRenderableWidget(new KFDropdown(rx, ry, col, "Colour", COLOR_NAMES, KillFXScreen.colourIndex(this.config.critColor), this, i -> {
             this.config.critColor = COLORS.get(COLOR_NAMES.get(i));
             this.save();
             this.rebuildWidgets();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry += 22, col, "Red", 0.0, 255.0, this.config.critColor >> 16 & 0xFF, true, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry += 22, col, "Red", 0.0, 255.0, this.config.critColor >> 16 & 0xFF, true, v -> {
             this.config.critColor = this.config.critColor & 0xFFFF | (int)v << 16;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry += 22, col, "Green", 0.0, 255.0, this.config.critColor >> 8 & 0xFF, true, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry += 22, col, "Green", 0.0, 255.0, this.config.critColor >> 8 & 0xFF, true, v -> {
             this.config.critColor = this.config.critColor & 0xFF00FF | (int)v << 8;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry += 22, col, "Blue", 0.0, 255.0, this.config.critColor & 0xFF, true, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry += 22, col, "Blue", 0.0, 255.0, this.config.critColor & 0xFF, true, v -> {
             this.config.critColor = this.config.critColor & 0xFFFF00 | (int)v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(rx, ry += 22, col, "Rainbow", this.config.critRainbow, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(rx, ry += 22, col, "Rainbow", this.config.critRainbow, v -> {
             this.config.critRainbow = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(rx, ry += 22, col, "Additive blend", this.config.critAdditive, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(rx, ry += 22, col, "Additive blend", this.config.critAdditive, v -> {
             this.config.critAdditive = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(rx, ry += 22, col, "Trails", this.config.critTrails, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(rx, ry += 22, col, "Trails", this.config.critTrails, v -> {
             this.config.critTrails = v;
             this.save();
         }));
@@ -472,24 +472,24 @@ extends KFTabbedScreen {
     private void critMotion(int lx, int rx, int top, int col) {
         int ly = top;
         int ry = top;
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(lx, ly, col, "Velocity multiplier", 0.0, 3.0, this.config.critVelocityMult, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(lx, ly, col, "Velocity multiplier", 0.0, 3.0, this.config.critVelocityMult, false, v -> {
             this.config.critVelocityMult = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(lx, ly += 22, col, "Gravity multiplier", 0.0, 2.0, this.config.critGravityMult, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(lx, ly += 22, col, "Gravity multiplier", 0.0, 2.0, this.config.critGravityMult, false, v -> {
             this.config.critGravityMult = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(lx, ly += 22, col, "Spread", 0.0, 1.0, this.config.critSpread, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(lx, ly += 22, col, "Spread", 0.0, 1.0, this.config.critSpread, false, v -> {
             this.config.critSpread = v;
             this.save();
         }));
         ly += 22;
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry, col, "Upward velocity", 0.0, 0.5, this.config.critUpwardVelocity, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry, col, "Upward velocity", 0.0, 0.5, this.config.critUpwardVelocity, false, v -> {
             this.config.critUpwardVelocity = v;
             this.save();
         }));
-        this.addRenderableWidget((GuiEventListener)KFWidgets.slider(rx, ry += 22, col, "Fade-out speed", 0.2, 4.0, this.config.critFadeSpeed, false, v -> {
+        this.addRenderableWidget(KFWidgets.slider(rx, ry += 22, col, "Fade-out speed", 0.2, 4.0, this.config.critFadeSpeed, false, v -> {
             this.config.critFadeSpeed = v;
             this.save();
         }));
@@ -500,20 +500,20 @@ extends KFTabbedScreen {
         int mid = this.width / 2 - col / 2;
         int ly = top;
         this.addTexturePicker(mid, ly + 36, col);
-        this.addRenderableWidget((GuiEventListener)KFWidgets.toggle(mid, ly += 58, col, "Random PNG each hit", this.config.critRandomTexture, v -> {
+        this.addRenderableWidget(KFWidgets.toggle(mid, ly += 58, col, "Random PNG each hit", this.config.critRandomTexture, v -> {
             this.config.critRandomTexture = v;
             CritReplacer.invalidate();
             this.save();
         }));
         int half = (col - 4) / 2;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u21bb Reload texture"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u21bb Reload texture"), b -> {
             if (this.textures() != null) {
                 this.textures().reload(this.config.critTexture);
             }
             CritReplacer.invalidate();
             this.rebuildWidgets();
         }).bounds(mid, ly += 26, half, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\ud83d\udcc2 Open folder"), b -> this.openFolder()).bounds(mid + half + 4, ly, half, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\ud83d\udcc2 Open folder"), b -> this.openFolder()).bounds(mid + half + 4, ly, half, 20).build());
     }
 
     private void addTexturePicker(int x, int y, int col) {
@@ -523,7 +523,7 @@ extends KFTabbedScreen {
         if (tex.isEmpty()) {
             Button none = Button.builder((Component)Component.literal((String)"\u00a77Drop a PNG in the folder"), b -> {}).bounds(x, y, col, 20).build();
             none.active = false;
-            this.addRenderableWidget((GuiEventListener)none);
+            this.addRenderableWidget(none);
             return;
         }
         String string = current = tex.contains(this.config.critTexture) ? this.config.critTexture : tex.get(0);
@@ -536,7 +536,7 @@ extends KFTabbedScreen {
         for (String t : tex) {
             shown.add(KillFXScreen.shorten(t));
         }
-        this.addRenderableWidget((GuiEventListener)new KFDropdown(x, y, col, "Texture", shown, tex.indexOf(current), this, i -> {
+        this.addRenderableWidget(new KFDropdown(x, y, col, "Texture", shown, tex.indexOf(current), this, i -> {
             this.config.critTexture = (String)tex.get(i);
             CritReplacer.invalidate();
             this.save();
@@ -567,7 +567,7 @@ extends KFTabbedScreen {
             }
             catch (Throwable t) {
                 if (this.minecraft == null || this.minecraft.player == null) break block3;
-                this.minecraft.player.displayClientMessage((Component)Component.literal((String)("\u00a7b[KillFX] \u00a77Crit folder: \u00a7f" + String.valueOf(dir))), false);
+                this.minecraft.player.sendSystemMessage((Component)Component.literal((String)("\u00a7b[KillFX] \u00a77Crit folder: \u00a7f" + String.valueOf(dir))));
             }
         }
     }
@@ -578,7 +578,7 @@ extends KFTabbedScreen {
             return;
         }
         int sel = Math.max(0, names.indexOf(this.selected));
-        this.addRenderableWidget((GuiEventListener)new KFDropdown(x, y, w, "Preset", names, sel, this, i -> {
+        this.addRenderableWidget(new KFDropdown(x, y, w, "Preset", names, sel, this, i -> {
             this.selected = (String)names.get(i);
             this.rebuildWidgets();
         }));
@@ -645,7 +645,7 @@ extends KFTabbedScreen {
     }
 
     private String unique(String base) {
-        Object name = base;
+        String name = base;
         int n = 1;
         while (this.presets.names().contains(name)) {
             name = base + " " + ++n;
@@ -702,8 +702,11 @@ extends KFTabbedScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = (int)this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+        int mouseY = (int)this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
+        float delta = 0.0f;
+        super.extractRenderState(g);
         if (this.activeTab == 1 && !this.renaming) {
             String line = "\u00a77Active: \u00a7a" + this.config.activePreset + (String)(this.selected.equals(this.config.activePreset) ? "" : "  \u00a77\u2022  Editing: \u00a7f" + this.selected);
             g.centeredText(this.font, (Component)Component.literal((String)line), this.width / 2, this.contentTop() - 12, 0xFFFFFF);

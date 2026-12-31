@@ -54,7 +54,7 @@ public final class CustomAudio {
                     clip.addLineListener(e -> {
                         if (e.getType() != LineEvent.Type.STOP) return;
                         clip.close();
-                        Class<CustomAudio> clazz = CustomAudio.class;
+                        Class<CustomAudio> inner = CustomAudio.class;
                         synchronized (CustomAudio.class) {
                             active = Math.max(0, active - 1);
                             // ** MonitorExit[var2_2] (shouldn't be in output)

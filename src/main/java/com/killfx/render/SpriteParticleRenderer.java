@@ -1,11 +1,12 @@
 package com.killfx.render;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.util.LightCoordsUtil;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
@@ -88,7 +89,7 @@ public final class SpriteParticleRenderer {
         }
     }
 
-    public void render(PoseStack ps, Vec3 cam, MultiBufferSource buffers) {
+    public void render(PoseStack ps, Vec3 cam, SubmitNodeCollector buffers) {
         if (this.sprites.isEmpty() || ps == null || cam == null || buffers == null) {
             return;
         }
@@ -97,14 +98,14 @@ public final class SpriteParticleRenderer {
             return;
         }
         float partial = SpriteParticleRenderer.partial(mc);
-        Quaternionf camRot = mc.gameRenderer.getMainCamera().rotation();
+        Quaternionf camRot = new Quaternionf(WorldRenderBridge.CAMERA_ROTATION);
         for (Sprite s : this.sprites) {
-            VertexConsumer vc;
+            RenderType vc;
             float fade;
             int a;
             float age = (float)s.age + partial;
             float t = age / (float)s.life;
-            if (t < 0.0f || t >= 1.0f || (a = (int)(s.baseAlpha * (fade = (float)Math.pow(1.0f - t, s.fadeExp)) * 255.0f)) < 4 || (vc = GhostGraphics.translucentBuffer(buffers, s.tex)) == null) continue;
+            if (t < 0.0f || t >= 1.0f || (a = (int)(s.baseAlpha * (fade = (float)Math.pow(1.0f - t, s.fadeExp)) * 255.0f)) < 4 || (vc = GhostGraphics.renderType(s.tex, false)) == null) continue;
             double px = s.x + s.vx * (double)partial - cam.x;
             double py = s.y + s.vy * (double)partial - cam.y;
             double pz = s.z + s.vz * (double)partial - cam.z;
@@ -115,34 +116,25 @@ public final class SpriteParticleRenderer {
             float halfW = s.aspect >= 1.0f ? half : half * s.aspect;
             float halfH = s.aspect >= 1.0f ? half / s.aspect : half;
             float angle = s.roll + s.spin * (age / 20.0f);
-            SpriteParticleRenderer.drawQuad(ps, vc, camRot, px, py, pz, angle, halfW, halfH, argb, light);
+            SpriteParticleRenderer.drawQuad(buffers, ps, vc, camRot, px, py, pz, angle, halfW, halfH, argb, light);
             if (!s.trail) continue;
             int ta = a * 5 / 10;
             int targb = ta << 24 | rgb & 0xFFFFFF;
-            SpriteParticleRenderer.drawQuad(ps, vc, camRot, px - s.vx * 1.5, py - s.vy * 1.5, pz - s.vz * 1.5, angle, halfW * 0.8f, halfH * 0.8f, targb, light);
+            SpriteParticleRenderer.drawQuad(buffers, ps, vc, camRot, px - s.vx * 1.5, py - s.vy * 1.5, pz - s.vz * 1.5, angle, halfW * 0.8f, halfH * 0.8f, targb, light);
             int ta2 = a * 25 / 100;
             int targb2 = ta2 << 24 | rgb & 0xFFFFFF;
-            SpriteParticleRenderer.drawQuad(ps, vc, camRot, px - s.vx * 3.0, py - s.vy * 3.0, pz - s.vz * 3.0, angle, halfW * 0.6f, halfH * 0.6f, targb2, light);
-        }
-        if (buffers instanceof MultiBufferSource.MultiBufferSource.BufferSource) {
-            MultiBufferSource.MultiBufferSource.BufferSource bs = (MultiBufferSource.MultiBufferSource.BufferSource)buffers;
-            try {
-                bs.endBatch();
-            }
-            catch (Throwable throwable) {
-                // empty catch block
-            }
+            SpriteParticleRenderer.drawQuad(buffers, ps, vc, camRot, px - s.vx * 3.0, py - s.vy * 3.0, pz - s.vz * 3.0, angle, halfW * 0.6f, halfH * 0.6f, targb2, light);
         }
     }
 
-    private static void drawQuad(PoseStack ps, VertexConsumer vc, Quaternionf camRot, double px, double py, double pz, float angleDeg, float halfW, float halfH, int argb, int light) {
+    private static void drawQuad(SubmitNodeCollector out, PoseStack ps, RenderType type, Quaternionf camRot, double px, double py, double pz, float angleDeg, float halfW, float halfH, int argb, int light) {
         ps.pushPose();
         ps.translate(px, py, pz);
-        ps.mulPose(camRot);
+        ps.rotate(camRot);
         if (angleDeg != 0.0f) {
-            ps.mulPose(Axis.ZP.rotationDegrees(angleDeg));
+            ps.rotate(Axis.ZP.rotationDegrees(angleDeg));
         }
-        SpriteParticleRenderer.billboard(vc, ps.last().pose(), halfW, halfH, argb, light);
+        out.submitCustomGeometry(ps, type, (pose, vc) -> billboard(vc, pose.pose(), halfW, halfH, argb, light));
         ps.popPose();
     }
 
@@ -167,7 +159,7 @@ public final class SpriteParticleRenderer {
                 return 0xF000F0;
             }
             int b = mc.level.getMaxLocalRawBrightness(BlockPos.containing((double)x, (double)y, (double)z));
-            return LightTexture.pack((int)b, (int)b);
+            return LightCoordsUtil.pack((int)b, (int)b);
         }
         catch (Throwable t) {
             return 0xF000F0;

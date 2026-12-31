@@ -27,7 +27,7 @@ implements KillFXBolt {
         return this.killfx$silent;
     }
 
-    @Redirect(method={"tick"}, at=@At(value="INVOKE", target="Lnet/minecraft/Level;playLocalSound(DDDLnet/minecraft/SoundEvent;Lnet/minecraft/SoundSource;FFZ)V"), require=0)
+    @Redirect(method={"tick"}, at=@At(value="INVOKE", target="Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"), require=0)
     private void killfx$gateThunder(Level level, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean delay) {
         if (this.killfx$silent) {
             return;

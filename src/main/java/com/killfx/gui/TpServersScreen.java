@@ -77,7 +77,7 @@ extends KFListScreen {
     @Override
     protected void buildFooter() {
         int cx = this.width / 2;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Back"), b -> this.onClose()).bounds(cx - 50, this.height - 28, 100, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Back"), b -> this.onClose()).bounds(cx - 50, this.height - 28, 100, 20).build());
     }
 
     private void save() {
@@ -87,8 +87,11 @@ extends KFListScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = (int)this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+        int mouseY = (int)this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
+        float delta = 0.0f;
+        super.extractRenderState(g);
         g.centeredText(this.font, (Component)Component.literal((String)"\u00a77Bypass auto-applies on these domains (and auto-detects elsewhere)."), this.width / 2, 36, 0xAAAAAA);
     }
 

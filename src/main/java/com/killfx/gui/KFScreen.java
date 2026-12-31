@@ -11,8 +11,8 @@ extends Screen {
         super(title);
     }
 
-    public void renderBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.renderBackground(g, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        super.extractBackground(g);
         g.fill(0, 0, this.width, this.height, -1274476272);
     }
 

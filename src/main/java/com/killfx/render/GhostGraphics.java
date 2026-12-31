@@ -1,12 +1,9 @@
 package com.killfx.render;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.resources.Identifier;
@@ -49,49 +46,11 @@ public final class GhostGraphics {
         return GhostGraphics.defaultSkinId();
     }
 
-    public static VertexConsumer translucentBuffer(MultiBufferSource buffers, Object skinId) {
-        return GhostGraphics.entityBuffer(buffers, skinId, false);
-    }
-
-    public static VertexConsumer entityBuffer(MultiBufferSource buffers, Object skinId, boolean opaque) {
-        if (buffers == null || !(skinId instanceof Identifier)) {
+    public static RenderType renderType(Object skinId, boolean opaque) {
+        if (!(skinId instanceof Identifier id)) {
             return null;
         }
-        Identifier id = (Identifier)skinId;
-        try {
-            return buffers.getBuffer(opaque ? RenderType.entityCutoutNoCull((Identifier)id) : RenderType.entityTranslucent((Identifier)id));
-        }
-        catch (Throwable t) {
-            KillFX.LOGGER.warn("[KillFX] entity render type unavailable", t);
-            return null;
-        }
-    }
-
-    public static boolean registerTexture(Object id, AbstractTexture tex) {
-        if (tex == null || !(id instanceof Identifier)) {
-            return false;
-        }
-        Identifier rl = (Identifier)id;
-        try {
-            Minecraft.getInstance().getTextureManager().register(rl, tex);
-            return true;
-        }
-        catch (Throwable t) {
-            return false;
-        }
-    }
-
-    public static Vec3 cameraPos(Object camera) {
-        try {
-            if (camera instanceof Camera) {
-                Camera c = (Camera)camera;
-                return c.getPosition();
-            }
-        }
-        catch (Throwable throwable) {
-            // empty catch block
-        }
-        return null;
+        return opaque ? RenderTypes.entityCutout(id) : RenderTypes.entityTranslucent(id);
     }
 
     private static Object skinOf(LivingEntity e) {
@@ -99,7 +58,7 @@ public final class GhostGraphics {
             Identifier rl;
             AbstractClientPlayer p;
             PlayerSkin skin;
-            if (e instanceof AbstractClientPlayer && (skin = (p = (AbstractClientPlayer)e).getSkin()) != null && (rl = skin.texture()) != null) {
+            if (e instanceof AbstractClientPlayer && (skin = (p = (AbstractClientPlayer)e).getSkin()) != null && (rl = skin.body().texturePath()) != null) {
                 return rl;
             }
         }

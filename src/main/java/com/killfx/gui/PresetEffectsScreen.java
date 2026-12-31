@@ -77,14 +77,14 @@ extends KFListScreen {
     protected void buildFooter() {
         int cx = this.width / 2;
         int y = this.height - 28;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
             this.save();
             KillFXClient.requestPreview();
             if (this.minecraft != null) {
                 this.minecraft.gui.setScreen(null);
             }
         }).bounds(cx - 104, y, 100, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Back"), b -> this.onClose()).bounds(cx + 4, y, 100, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Back"), b -> this.onClose()).bounds(cx + 4, y, 100, 20).build());
     }
 
     private void editEffect(EffectConfig ec) {

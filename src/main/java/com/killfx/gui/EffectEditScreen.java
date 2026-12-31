@@ -291,18 +291,18 @@ extends KFListScreen {
         int cx = this.width / 2;
         int y = this.height - 28;
         int bw = 110;
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u25b6 Preview"), b -> {
             this.commit();
             KillFXClient.requestPreview();
             if (this.minecraft != null) {
                 this.minecraft.gui.setScreen(null);
             }
         }).bounds(cx - bw - bw / 2 - 4, y, bw, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"\u00a7aSave changes"), b -> {
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"\u00a7aSave changes"), b -> {
             this.commit();
             this.back();
         }).bounds(cx - bw / 2, y, bw, 20).build());
-        this.addRenderableWidget((GuiEventListener)Button.builder((Component)Component.literal((String)"Back"), b -> this.back()).bounds(cx + bw / 2 + 4, y, bw, 20).build());
+        this.addRenderableWidget(Button.builder((Component)Component.literal((String)"Back"), b -> this.back()).bounds(cx + bw / 2 + 4, y, bw, 20).build());
     }
 
     private void commit() {
@@ -317,8 +317,11 @@ extends KFListScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(g, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = (int)this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+        int mouseY = (int)this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
+        float delta = 0.0f;
+        super.extractRenderState(g);
         g.centeredText(this.font, (Component)Component.literal((String)("\u00a77" + EffectEditScreen.pretty(this.e.type.name()) + " effect")), this.width / 2, 30, 0xAAAAAA);
     }
 
